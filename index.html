@@ -280,7 +280,7 @@ footer a{color:var(--c-ink-2)}
     <div class="wrap">
       <div class="sec-head"><span class="mono">02 / Experience</span><h2>Where I've worked</h2></div>
       <div class="timeline" id="roles"></div>
-      <div class="gantt" aria-label="Timeline of roles, 2024 to 2026"><div class="mono" style="margin-bottom:8px">Timeline</div><svg id="gantt" viewBox="0 0 1000 150" role="img" aria-labelledby="ganttT"><title id="ganttT">Roles from January 2024 to May 2026</title></svg></div>
+      <div class="gantt" aria-label="Timeline of roles, 2024 to present"><div class="mono" style="margin-bottom:8px">Timeline</div><svg id="gantt" viewBox="0 0 1000 150" role="img" aria-labelledby="ganttT"><title id="ganttT">Roles from January 2024 to present</title></svg></div>
     </div>
   </section>
 
@@ -402,14 +402,14 @@ const DATA = {
       links:[], metrics:null}
   ],
   roles: [
-    { id:"zage", title:"AI Engineer", org:"Zage, Business of Energy Initiative", where:"Los Angeles", when:"Apr 2025 – May 2026", s:[2025,3], e:[2026,4], lenses:["ai","ml","backend"],
-      text:"Built backend services and data models for LLM-driven forecasting with LangGraph; prototyped data jobs on Spark and Flink.", num:[["+12%","forecast accuracy"]]},
-    { id:"agave", title:"Software Engineer Intern", org:"Agave Systems", where:"Los Angeles", when:"Jul – Aug 2025", s:[2025,6], e:[2025,7], lenses:["fullstack","ai"],
-      text:"Built an end-to-end analytics system and fixed a latency problem in an AI pipeline.", num:[["30%","faster responses"]]},
-    { id:"techx", title:"Software Engineer Intern", org:"TechX Labs", where:"Los Angeles", when:"May – Aug 2025", s:[2025,4], e:[2025,7], lenses:["backend","fullstack"],
-      text:"Shipped full-stack data systems and AWS CI/CD.", num:[["10K+","records / day"],["−70%","manual deploy effort"]]},
-    { id:"deloitte", title:"Analyst, Software Engineering", org:"Deloitte USI", where:"Mumbai", when:"Jan – Jul 2024", s:[2024,0], e:[2024,6], lenses:["backend","fullstack"],
-      text:"On a five-person team, built and maintained enterprise services in React, Java/Spring Boot, Go and PostgreSQL.", num:[["−35%","deployment time"],["87%","client approval"]]}
+    { id:"zage", title:"AI Engineer", org:"Zage, Business of Energy Initiative", where:"Los Angeles", when:"Apr 2025 – Present", s:[2025,3], e:[2026,11], lenses:["ai","ml","backend"],
+      text:"Built LangGraph agent workflows that automate multi-step forecasting, plus the Python and SQL pipelines that feed them; prototyped streaming jobs on Spark and Flink.", num:[["+12%","forecast accuracy"]]},
+    { id:"agave", title:"AI Integration Intern", org:"Agave Systems", where:"Los Angeles", when:"Jul – Aug 2025", s:[2025,6], e:[2025,7], lenses:["fullstack","ai"],
+      text:"Integrated GPT-powered features into production internal services and held responses under 2 seconds by profiling request paths.", num:[["−30%","response latency"]]},
+    { id:"techx", title:"Software Engineering Intern", org:"TechX Labs", where:"Los Angeles", when:"May – Aug 2025", s:[2025,4], e:[2025,7], lenses:["backend","fullstack"],
+      text:"Built Node.js automations on AWS, automated CI/CD for Kubernetes services, and owned MCP server and semantic search work.", num:[["10K+","records / day"],["−70%","manual deploy effort"]]},
+    { id:"deloitte", title:"Analyst, Cloud Engineer", org:"Deloitte USI Consulting", where:"Mumbai", when:"Jan – Jul 2024", s:[2024,0], e:[2024,6], lenses:["backend","fullstack"],
+      text:"Led a five-person team shipping full-stack services in React, Java/Spring Boot, Go and PostgreSQL, and automated their CI/CD.", num:[["−35%","deployment time"],["87%","client approval"]]}
   ],
   skills: [
     { k:"AI and agents", lens:["ai","ml"], v:["LLM agents","Tool calling","Multi-agent systems","LangGraph","Google ADK","MCP","RAG","BM25 / hybrid retrieval","Anthropic API","OpenAI API","Gemini"]},
@@ -466,9 +466,9 @@ function renderRoles(){
       <div class="what"><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)} · ${esc(r.where)}</div><p>${esc(r.text)}</p></div>
       <div class="num">${r.num.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>`).join("");
   // Gantt
-  const x0=[2024,0], months=29, W=1000, L=150, R=20, scale=(W-L-R)/months;
+  const x0=[2024,0], months=36, W=1000, L=150, R=20, scale=(W-L-R)/months;
   const mi=([y,m])=>(y-x0[0])*12+(m-x0[1]);
-  let svg=`<title id="ganttT">Roles from January 2024 to May 2026</title>`;
+  let svg=`<title id="ganttT">Roles from January 2024 to present</title>`;
   [[2024,0],[2025,0],[2026,0]].forEach(d=>{const x=L+mi(d)*scale;svg+=`<line x1="${x}" y1="0" x2="${x}" y2="130" stroke="var(--c-line)"/><text x="${x+4}" y="146" font-family="JetBrains Mono" font-size="11" fill="var(--c-ink-3)">${d[0]}</text>`});
   DATA.roles.slice().reverse().forEach((r,i)=>{const y=8+i*30, x=L+mi(r.s)*scale, w=Math.max(8,(mi(r.e)-mi(r.s)+1)*scale);
     svg+=`<text x="0" y="${y+14}" font-family="Inter" font-size="12" fill="var(--c-ink-2)">${esc(r.org.split(",")[0])}</text><rect x="${x}" y="${y}" width="${w}" height="18" rx="2" fill="var(--c-ink)"><title>${esc(r.title+", "+r.org+": "+r.when)}</title></rect>`});
