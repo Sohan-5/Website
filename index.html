@@ -8,7 +8,7 @@
 <meta property="og:title" content="Sohan Walawalkar · Software Engineer, AI Systems">
 <meta property="og:description" content="AI agents, evals and full-stack products. M.S. CS, USC.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%23141413%22/><text x=%2232%22 y=%2244%22 font-size=%2234%22 text-anchor=%22middle%22 fill=%22%23f6f4ef%22 font-family=Georgia>SW</text></svg>">
 <link rel="alternate" type="application/json" href="profile.json" title="Machine-readable profile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +20,8 @@
 <style>
 /* ===== Design tokens: one source of truth for people and tools (see /tokens.json) ===== */
 :root{
-  --c-bg:#f6f4ef; --c-surface:#ffffff; --c-ink:#141413; --c-ink-2:#4a4943; --c-ink-3:#77756d;
-  --c-line:#dedad0; --c-line-2:#c9c4b6; --c-accent:#1f4fd1; --c-accent-ink:#ffffff; --c-ok:#1d7a46; --c-mark:#fff2b8;
+  --c-bg:#ffffff; --c-surface:#f4f4f2; --c-ink:#0b0b0b; --c-ink-2:#3d3d3b; --c-ink-3:#6e6e6a;
+  --c-line:#e4e4e1; --c-line-2:#cfcfcb; --c-accent:#0e7a4e; --c-accent-soft:#e3f3ea; --c-accent-ink:#ffffff; --c-ok:#0e7a4e; --c-mark:#e3f3ea;
   --f-serif:'Newsreader', Georgia, 'Times New Roman', serif;
   --f-sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --f-mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -31,9 +31,11 @@
   --w-max:1120px;
 }
 [data-theme="dark"]{
-  --c-bg:#121211; --c-surface:#1a1a18; --c-ink:#efede6; --c-ink-2:#bdbab0; --c-ink-3:#8d8a80;
-  --c-line:#2c2b28; --c-line-2:#3b3a36; --c-accent:#8fb0ff; --c-accent-ink:#0b0b0a; --c-ok:#6fd39b; --c-mark:#3d3415;
+  --c-bg:#0a0a0a; --c-surface:#151515; --c-ink:#f5f5f3; --c-ink-2:#c2c2be; --c-ink-3:#8e8e89;
+  --c-line:#262626; --c-line-2:#363636; --c-accent:#34d399; --c-accent-soft:#0f2a1f; --c-accent-ink:#04120c; --c-ok:#34d399; --c-mark:#0f2a1f;
 }
+[data-accent="blue"]{ --c-accent:#1d4ed8; --c-accent-soft:#e6edfd; --c-ok:#1d4ed8; --c-mark:#e6edfd; }
+[data-theme="dark"][data-accent="blue"]{ --c-accent:#60a5fa; --c-accent-soft:#0f1d33; --c-accent-ink:#04101f; --c-ok:#60a5fa; --c-mark:#0f1d33; }
 [data-contrast="high"]{ --c-ink-2:var(--c-ink); --c-ink-3:var(--c-ink); --c-line:var(--c-ink); --c-line-2:var(--c-ink); }
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){ :root:not([data-motion="on"]) *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
@@ -55,6 +57,7 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--c-bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--c-line)}
 .top .wrap{display:flex;align-items:center;gap:var(--s-5);height:60px}
 .brand{font-family:var(--f-serif);font-size:20px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.brand::after{content:".";color:var(--c-accent)}
 nav.links{display:flex;gap:var(--s-5);margin-left:auto}
 nav.links a{text-decoration:none;font-size:14px;color:var(--c-ink-2)}
 nav.links a:hover{color:var(--c-ink)}
@@ -62,7 +65,8 @@ nav.links a:hover{color:var(--c-ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--c-line-2);background:var(--c-surface);color:var(--c-ink);
   padding:8px 14px;border-radius:var(--r-2);font:500 14px var(--f-sans);cursor:pointer;text-decoration:none;transition:border-color var(--t-fast),background var(--t-fast)}
 .btn:hover{border-color:var(--c-ink)}
-.btn.primary{background:var(--c-ink);color:var(--c-bg);border-color:var(--c-ink)}
+.btn.primary{background:var(--c-accent);color:var(--c-accent-ink);border-color:var(--c-accent)}
+.btn.primary:hover{filter:brightness(1.08);border-color:var(--c-accent)}
 .btn.icon{padding:8px 10px}
 kbd{font:500 11px var(--f-mono);border:1px solid var(--c-line-2);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--c-ink-3)}
 @media (max-width:760px){ nav.links{display:none} .tools{margin-left:auto} }
@@ -70,6 +74,7 @@ kbd{font:500 11px var(--f-mono);border:1px solid var(--c-line-2);border-bottom-w
 /* Hero */
 .hero{padding:var(--s-8) 0 var(--s-7);border-bottom:1px solid var(--c-line)}
 .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s-5)}
+.hero h1 .dot{color:var(--c-accent)}
 .hero h1{grid-column:1/-1;font-family:var(--f-serif);font-weight:500;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.025em}
 .hero .lede{grid-column:1/8;font-family:var(--f-serif);font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:var(--c-ink-2);margin-top:var(--s-5)}
 .hero .meta{grid-column:9/-1;align-self:end;border-left:1px solid var(--c-line);padding-left:var(--s-5);display:grid;gap:var(--s-3)}
@@ -83,14 +88,14 @@ kbd{font:500 11px var(--f-mono);border:1px solid var(--c-line-2);border-bottom-w
 .lens .label{margin-right:var(--s-2)}
 .chip{border:1px solid var(--c-line-2);background:transparent;color:var(--c-ink-2);border-radius:999px;padding:6px 12px;font:500 13px var(--f-sans);cursor:pointer;transition:all var(--t-fast)}
 .chip:hover{color:var(--c-ink);border-color:var(--c-ink)}
-.chip[aria-pressed="true"]{background:var(--c-ink);color:var(--c-bg);border-color:var(--c-ink)}
+.chip[aria-pressed="true"]{background:var(--c-accent);color:var(--c-accent-ink);border-color:var(--c-accent)}
 .lens .share{margin-left:auto}
 .lens-note{font-size:13px;color:var(--c-ink-3);width:100%}
 
 /* Sections */
 section.block{padding:var(--s-8) 0;border-bottom:1px solid var(--c-line)}
 .sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s-5);margin-bottom:var(--s-6)}
-.sec-head .mono{grid-column:1/3;padding-top:10px}
+.sec-head .mono{grid-column:1/3;padding-top:10px;color:var(--c-accent)}
 .sec-head h2{grid-column:3/-1;font-family:var(--f-serif);font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.015em}
 .sec-head p{grid-column:3/10;color:var(--c-ink-2);margin-top:var(--s-2)}
 @media (max-width:760px){ .sec-head .mono,.sec-head h2,.sec-head p{grid-column:1/-1} }
@@ -109,7 +114,8 @@ section.block{padding:var(--s-8) 0;border-bottom:1px solid var(--c-line)}
 .proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s-4)}
 .tag{font:12px var(--f-mono);border:1px solid var(--c-line);padding:2px 8px;border-radius:var(--r-1);color:var(--c-ink-2);background:var(--c-surface)}
 .proj .links{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-4);font-size:14px}
-.proj .links a{text-underline-offset:3px}
+.proj .links a{text-underline-offset:3px;text-decoration-color:var(--c-accent);text-decoration-thickness:2px}
+.proj .links a:hover{color:var(--c-accent)}
 .proj .note{font-size:13px;color:var(--c-ink-3);margin-top:var(--s-3)}
 .proj.dim{opacity:.55}
 .proj.dim:hover{opacity:1}
@@ -124,7 +130,7 @@ section.block{padding:var(--s-8) 0;border-bottom:1px solid var(--c-line)}
 .metric .t{font:12px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--c-ink-3);margin-bottom:var(--s-3)}
 .bar{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:var(--s-3);font-size:13px;margin-top:8px}
 .bar .track{height:8px;background:var(--c-line);border-radius:2px;overflow:hidden}
-.bar .fill{height:100%;width:0;background:var(--c-ink);transition:width 900ms var(--ease)}
+.bar .fill{height:100%;width:0;background:var(--c-accent);transition:width 900ms var(--ease)}
 .bar .v{font:500 13px var(--f-mono);text-align:right}
 .big{display:flex;align-items:baseline;gap:10px}
 .big b{font:500 34px/1 var(--f-serif)}
@@ -161,12 +167,13 @@ section.block{padding:var(--s-8) 0;border-bottom:1px solid var(--c-line)}
 .skills div{border-top:1px solid var(--c-line);padding-top:var(--s-3)}
 .skills .k{font-weight:600;font-size:14px;margin-bottom:6px}
 .skills .tags{display:flex;flex-wrap:wrap;gap:6px}
-.skills .tag.hl{border-color:var(--c-ink);color:var(--c-ink)}
+.skills .tag.hl{border-color:var(--c-accent);color:var(--c-accent);background:var(--c-accent-soft)}
 @media (max-width:860px){ .cols .c1,.cols .c2{grid-column:1/-1} }
 
 /* Contact */
 .contact{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s-5)}
-.contact .big-mail{grid-column:3/-1;font:500 clamp(28px,4.4vw,56px)/1.1 var(--f-serif);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid var(--c-ink);justify-self:start}
+.contact .big-mail{grid-column:3/-1;font:500 clamp(28px,4.4vw,56px)/1.1 var(--f-serif);letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--c-accent);justify-self:start}
+.contact .big-mail:hover{color:var(--c-accent)}
 .contact .row{grid-column:3/-1;display:flex;flex-wrap:wrap;gap:var(--s-3)}
 @media (max-width:760px){ .contact .big-mail,.contact .row{grid-column:1/-1} }
 footer{padding:var(--s-6) 0 var(--s-7);font-size:13px;color:var(--c-ink-3)}
@@ -190,6 +197,7 @@ footer a{color:var(--c-ink-2)}
 @keyframes pulse{50%{opacity:.3}}
 .answer{font-size:15px;line-height:1.6}
 .answer p+p{margin-top:8px}
+.answer a{color:var(--c-accent)}
 .cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s-3)}
 .cites button{font:12px var(--f-mono);border:1px solid var(--c-line-2);background:var(--c-bg);color:var(--c-ink-2);border-radius:var(--r-1);padding:3px 8px;cursor:pointer}
 .cites button:hover{border-color:var(--c-ink);color:var(--c-ink)}
@@ -227,6 +235,7 @@ footer a{color:var(--c-ink-2)}
     </div>
     <div class="settings" id="settings" role="group" aria-label="Display settings">
       <label>Theme <select id="optTheme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Accent <select id="optAccent"><option value="green">Emerald</option><option value="blue">Blue</option></select></label>
       <label>Contrast <select id="optContrast"><option value="normal">Standard</option><option value="high">High</option></select></label>
       <label>Motion <select id="optMotion"><option value="auto">System</option><option value="on">On</option><option value="off">Off</option></select></label>
       <div class="mono" style="text-transform:none">Saved on this device only. No tracking.</div>
@@ -239,7 +248,7 @@ footer a{color:var(--c-ink-2)}
   <section class="hero">
     <div class="wrap hero-grid">
       <p class="mono" style="grid-column:1/-1;margin-bottom:var(--s-4)">Software Engineer · AI Systems · Los Angeles</p>
-      <h1>Sohan Walawalkar</h1>
+      <h1>Sohan Walawalkar<span class="dot">.</span></h1>
       <p class="lede" id="lede">I build AI agent systems, the evaluations that keep them honest, and the full-stack products around them.</p>
       <dl class="meta">
         <div><dt>Education</dt><dd>M.S. Computer Science, USC · 2026</dd></div>
@@ -442,7 +451,7 @@ function metricHTML(m){
   if(m.type==="big") return `<div class="metric"><div style="display:grid;gap:12px">${m.items.map(([v,l])=>`<div class="big"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>`;
   let h=`<div class="metric"><div class="t">${esc(m.title)}</div>${m.items.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="track" role="img" aria-label="${esc(l)} ${v}%"><div class="fill" data-w="${v}"></div></div><span class="v">${v}%</span></div>`).join("")}</div>`;
   if(m.extra){const {from,to,label}=m.extra; const h2=Math.max(2,48*to/from);
-    h+=`<div class="metric"><div class="t">${esc(label)}</div><div class="delta"><svg width="120" height="60" viewBox="0 0 120 60" role="img" aria-label="${esc(label)} from ${from} to ${to}"><line x1="4" y1="52.5" x2="116" y2="52.5" stroke="var(--c-line-2)"/><rect x="14" y="4" width="34" height="48" fill="var(--c-line-2)"/><rect x="72" y="${52-h2}" width="34" height="${h2}" fill="var(--c-ink)"/></svg><span>${from} → ${to}</span></div></div>`;}
+    h+=`<div class="metric"><div class="t">${esc(label)}</div><div class="delta"><svg width="120" height="60" viewBox="0 0 120 60" role="img" aria-label="${esc(label)} from ${from} to ${to}"><line x1="4" y1="52.5" x2="116" y2="52.5" stroke="var(--c-line-2)"/><rect x="14" y="4" width="34" height="48" fill="var(--c-line-2)"/><rect x="72" y="${52-h2}" width="34" height="${h2}" fill="var(--c-accent)"/></svg><span>${from} → ${to}</span></div></div>`;}
   return h;
 }
 function renderProjects(order){
@@ -471,7 +480,7 @@ function renderRoles(){
   let svg=`<title id="ganttT">Roles from January 2024 to present</title>`;
   [[2024,0],[2025,0],[2026,0]].forEach(d=>{const x=L+mi(d)*scale;svg+=`<line x1="${x}" y1="0" x2="${x}" y2="130" stroke="var(--c-line)"/><text x="${x+4}" y="146" font-family="JetBrains Mono" font-size="11" fill="var(--c-ink-3)">${d[0]}</text>`});
   DATA.roles.slice().reverse().forEach((r,i)=>{const y=8+i*30, x=L+mi(r.s)*scale, w=Math.max(8,(mi(r.e)-mi(r.s)+1)*scale);
-    svg+=`<text x="0" y="${y+14}" font-family="Inter" font-size="12" fill="var(--c-ink-2)">${esc(r.org.split(",")[0])}</text><rect x="${x}" y="${y}" width="${w}" height="18" rx="2" fill="var(--c-ink)"><title>${esc(r.title+", "+r.org+": "+r.when)}</title></rect>`});
+    svg+=`<text x="0" y="${y+14}" font-family="Inter" font-size="12" fill="var(--c-ink-2)">${esc(r.org.split(",")[0])}</text><rect x="${x}" y="${y}" width="${w}" height="18" rx="2" fill="${r.id==='zage'?'var(--c-accent)':'var(--c-ink)'}"><title>${esc(r.title+", "+r.org+": "+r.when)}</title></rect>`});
   $("#gantt").innerHTML=svg;
 }
 function renderSkills(lens){
@@ -503,8 +512,9 @@ const root=document.documentElement;
 function setOpt(k,v){ store.set("opt-"+k,v);
   if(k==="theme"){ const dark = v==="dark"||(v==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches); root.dataset.theme=dark?"dark":"light"; }
   if(k==="contrast") root.dataset.contrast=v;
+  if(k==="accent") root.dataset.accent=v;
   if(k==="motion"){ v==="auto"?delete root.dataset.motion:root.dataset.motion=v; } }
-[["theme","optTheme","auto"],["contrast","optContrast","normal"],["motion","optMotion","auto"]].forEach(([k,id,d])=>{const v=store.get("opt-"+k)||d; $("#"+id).value=v; setOpt(k,v); $("#"+id).addEventListener("change",e=>setOpt(k,e.target.value))});
+[["accent","optAccent","green"],["theme","optTheme","auto"],["contrast","optContrast","normal"],["motion","optMotion","auto"]].forEach(([k,id,d])=>{const qp=new URL(location.href).searchParams.get(k); const v=(k==="accent"&&qp)||store.get("opt-"+k)||d; $("#"+id).value=v; setOpt(k,v); $("#"+id).addEventListener("change",e=>setOpt(k,e.target.value))});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>setOpt("theme",$("#optTheme").value));
 $("#setBtn").addEventListener("click",e=>{const s=$("#settings"),o=!s.classList.contains("open");s.classList.toggle("open",o);e.currentTarget.setAttribute("aria-expanded",o)});
 document.addEventListener("click",e=>{if(!e.target.closest("#settings,#setBtn")){$("#settings").classList.remove("open");$("#setBtn").setAttribute("aria-expanded","false")}});
