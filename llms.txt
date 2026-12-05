@@ -1,0 +1,8 @@
+# Sohan Walawalkar
+
+> Software engineer building AI agent systems, evaluation tooling and full-stack products. M.S. Computer Science, USC (2026). Los Angeles, CA.
+
+- [Portfolio](https://sohan-5.github.io/Website/): projects with measured results, experience, skills
+- [Machine-readable profile](https://sohan-5.github.io/Website/profile.json)
+- [Resume PDF](https://sohan-5.github.io/Website/assets/Sohan_Walawalkar_Resume.pdf)
+- Contact: walawalk@usc.edu

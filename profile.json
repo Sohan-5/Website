@@ -1,0 +1,34 @@
+{
+  "name": "Sohan Walawalkar",
+  "title": "Software Engineer, AI Systems",
+  "location": "Los Angeles, CA",
+  "contact": {
+    "email": "walawalk@usc.edu",
+    "phone": "213-681-7402",
+    "github": "https://github.com/Sohan-5",
+    "linkedin": "https://www.linkedin.com/in/sohan-walawalkar-53506924a/",
+    "site": "https://sohan-5.github.io/Website/"
+  },
+  "education": [
+    {
+      "school": "University of Southern California",
+      "degree": "M.S. Computer Science",
+      "years": "2024-2026",
+      "gpa": "3.83"
+    },
+    {
+      "school": "University of Mumbai",
+      "degree": "B.S. Computer Science",
+      "years": "2019-2023",
+      "gpa": "9.21/10"
+    }
+  ],
+  "note": "Same facts as the website. Each project and role is described in index.html; this file is for tools and AI readers.",
+  "views": {
+    "ai": "?view=ai",
+    "ml": "?view=ml",
+    "backend": "?view=backend",
+    "fullstack": "?view=fullstack",
+    "systems": "?view=systems"
+  }
+}
