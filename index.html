@@ -91,6 +91,15 @@ kbd{font:500 11px var(--f-mono);border:1px solid var(--c-line-2);border-bottom-w
 .chip[aria-pressed="true"]{background:var(--c-accent);color:var(--c-accent-ink);border-color:var(--c-accent)}
 .lens .share{margin-left:auto}
 .lens-note{font-size:13px;color:var(--c-ink-3);width:100%}
+.lens .chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+@media (max-width:760px){
+  .lens{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2)}
+  .lens .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--s-5));padding:2px var(--s-5);
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  .lens .chips::-webkit-scrollbar{display:none}
+  .lens .chip{flex:none}
+  .lens .share{display:none}
+}
 
 /* Sections */
 section.block{padding:var(--s-8) 0;border-bottom:1px solid var(--c-line)}
@@ -215,7 +224,9 @@ footer a{color:var(--c-ink-2)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .reveal{opacity:0;transform:translateY(10px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
 .reveal.in{opacity:1;transform:none}
-@media print{ header.top,.lens,.agent,.tools,footer .prev{display:none} body{background:#fff} body::before{display:none} section.block{padding:24px 0} }
+@media print{ header.top,.lens,.agent,.tools,footer .prev{display:none} body{background:#fff} body::before{display:none} section.block{padding:24px 0}
+  .reveal{opacity:1!important;transform:none!important} .bar .fill{transition:none;width:var(--w)!important}
+  .bar .track,.bar .fill,.delta rect,.chip[aria-pressed="true"],.btn.primary{-webkit-print-color-adjust:exact;print-color-adjust:exact} .proj{break-inside:avoid} }
 </style>
 </head>
 <body>
@@ -267,12 +278,14 @@ footer a{color:var(--c-ink-2)}
   <div class="wrap">
     <div class="lens" role="group" aria-labelledby="lensLabel">
       <span class="mono label" id="lensLabel">View as</span>
+      <div class="chips">
       <button class="chip" data-lens="all" aria-pressed="true">Everything</button>
       <button class="chip" data-lens="ai" aria-pressed="false">AI / Agents</button>
       <button class="chip" data-lens="ml" aria-pressed="false">ML / Evals</button>
       <button class="chip" data-lens="backend" aria-pressed="false">Backend</button>
       <button class="chip" data-lens="fullstack" aria-pressed="false">Full stack</button>
       <button class="chip" data-lens="systems" aria-pressed="false">Systems</button>
+      </div>
       <button class="btn share" id="shareLens" title="Copy a link that opens the site in this view">Copy link to this view</button>
       <p class="lens-note" id="lensNote" aria-live="polite">The page reorders projects and highlights skills for the view you choose. Nothing is hidden.</p>
     </div>
@@ -380,14 +393,14 @@ const DATA = {
               "Paired A/B evals found and fixed three defects in the agent's tools."],
       stack:["Python","Gemma 4 E4B","LoRA","vLLM","BM25"],
       note:"Repository is private; available on request.",
-      links:[], metrics:{type:"bars", title:"Retrieval on 129 dev tasks", items:[["File hit@10",78.3],["Function",58.1]], extra:{from:3.84,to:0.76,label:"Training loss"}}},
+      links:[], metrics:{type:"bars", title:"Retrieval on 129 dev tasks", items:[["File hit@10",78.3],["Function",58.1]], extra:{from:3.84,to:0.76,label:"Training loss",fromLabel:"Start",toLabel:"End"}}},
     { id:"sales", name:"Multi-Agent Sales Intelligence", year:"2025", lenses:["ai","backend"],
       kicker:"LangGraph agents that research accounts so people don't have to.",
       points:["Coordinated research agents with LangGraph and CrewAI on AWS Bedrock.",
               "Cut manual account research by 65%.",
               "Redis for shared state and PostgreSQL for results."],
       stack:["Python","LangGraph","CrewAI","AWS Bedrock","Redis","PostgreSQL"],
-      links:[], metrics:{type:"bars", title:"Manual research time", items:[["Cut by",65]]}},
+      links:[], metrics:{type:"delta", from:100, to:35, label:"Manual research time", fromLabel:"Before", toLabel:"After", unit:"%", note:"relative to the manual baseline"}},
     { id:"cloud", name:"Distributed Cloud Platform", year:"2025", lenses:["backend","fullstack","systems"],
       kicker:"A containerized platform on AWS built to handle steady production traffic.",
       points:["Java and Node.js services with React, PostgreSQL and MongoDB.",
@@ -446,12 +459,16 @@ function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show")
 $("#yr").textContent=new Date().getFullYear();
 
 /* ===================== Render ===================== */
+function deltaHTML({from,to,label,fromLabel="Before",toLabel="After",unit="",note=""}){
+  const h2=Math.max(2,48*to/from);
+  return `<div class="metric"><div class="t">${esc(label)}</div><div class="delta"><svg width="120" height="76" viewBox="0 0 120 76" role="img" aria-label="${esc(label)}: ${esc(fromLabel)} ${from}${unit}, ${esc(toLabel)} ${to}${unit}"><line x1="4" y1="52.5" x2="116" y2="52.5" stroke="var(--c-line-2)"/><rect x="14" y="4" width="34" height="48" fill="var(--c-line-2)"/><rect x="72" y="${52-h2}" width="34" height="${h2}" fill="var(--c-accent)"/><text x="31" y="70" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="var(--c-ink-3)">${esc(fromLabel)}</text><text x="89" y="70" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="var(--c-ink-3)">${esc(toLabel)}</text></svg><span>${from}${unit} → ${to}${unit}</span></div>${note?`<div style="font-size:12px;color:var(--c-ink-3);margin-top:6px">${esc(note)}</div>`:""}</div>`;
+}
 function metricHTML(m){
   if(!m) return "";
+  if(m.type==="delta") return deltaHTML(m);
   if(m.type==="big") return `<div class="metric"><div style="display:grid;gap:12px">${m.items.map(([v,l])=>`<div class="big"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>`;
-  let h=`<div class="metric"><div class="t">${esc(m.title)}</div>${m.items.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="track" role="img" aria-label="${esc(l)} ${v}%"><div class="fill" data-w="${v}"></div></div><span class="v">${v}%</span></div>`).join("")}</div>`;
-  if(m.extra){const {from,to,label}=m.extra; const h2=Math.max(2,48*to/from);
-    h+=`<div class="metric"><div class="t">${esc(label)}</div><div class="delta"><svg width="120" height="60" viewBox="0 0 120 60" role="img" aria-label="${esc(label)} from ${from} to ${to}"><line x1="4" y1="52.5" x2="116" y2="52.5" stroke="var(--c-line-2)"/><rect x="14" y="4" width="34" height="48" fill="var(--c-line-2)"/><rect x="72" y="${52-h2}" width="34" height="${h2}" fill="var(--c-accent)"/></svg><span>${from} → ${to}</span></div></div>`;}
+  let h=`<div class="metric"><div class="t">${esc(m.title)}</div>${m.items.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="track" role="img" aria-label="${esc(l)} ${v}%"><div class="fill" data-w="${v}" style="--w:${v}%"></div></div><span class="v">${v}%</span></div>`).join("")}</div>`;
+  if(m.extra) h+=deltaHTML(m.extra);
   return h;
 }
 function renderProjects(order){
@@ -528,6 +545,7 @@ function observe(){
   io&&io.disconnect(); io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.15});
   $$(".reveal:not(.in)").forEach(el=>io.observe(el));
 }
+addEventListener("beforeprint",()=>$$(".reveal").forEach(el=>{el.classList.add("in");$$(".fill",el).forEach(f=>f.style.width=f.dataset.w+"%")}));
 
 /* ===================== Agent: plan → search → answer → propose (needs approval) ===================== */
 const FACTS=[];
